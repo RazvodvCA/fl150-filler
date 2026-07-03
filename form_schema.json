@@ -1,0 +1,399 @@
+{
+  "metadata": {
+    "title": "FL-150 Section 13 & 14 Expenses Questionnaire",
+    "version": "1.0"
+  },
+  "sections": [
+    {
+      "key": "healthcare",
+      "name": "Health-Care Costs (Unreimbursed)",
+      "fields": [
+        {
+          "key": "medical_doctors_hospitals",
+          "label": "Medical (Doctors, hospitals)",
+          "pdf_ref": "FL-150,13b"
+        },
+        {
+          "key": "dental",
+          "label": "Dental",
+          "pdf_ref": "FL-150,13b"
+        },
+        {
+          "key": "orthodontia",
+          "label": "Orthodontia",
+          "pdf_ref": "FL-150,13b"
+        },
+        {
+          "key": "vision",
+          "label": "Vision",
+          "pdf_ref": "FL-150,13b"
+        },
+        {
+          "key": "non_prescription_medication_vitamins_and_supplements",
+          "label": "Non-prescription medication, vitamins and supplements",
+          "pdf_ref": "FL-150,13b"
+        },
+        {
+          "key": "prescriptions",
+          "label": "Prescriptions",
+          "pdf_ref": "FL-150,13b"
+        },
+        {
+          "key": "psychiatrist_psychologist_counseling",
+          "label": "Psychiatrist, psychologist, counseling",
+          "pdf_ref": "FL-150,13b"
+        },
+        {
+          "key": "chiropractor_physical_therapy_massage",
+          "label": "Chiropractor, physical therapy, massage",
+          "pdf_ref": "FL-150,13b"
+        },
+        {
+          "key": "glasses_contacts",
+          "label": "Glasses, contacts",
+          "pdf_ref": "FL-150,13b"
+        },
+        {
+          "key": "private_health_dental_and_vision_insurance_premiums_not_through_employer",
+          "label": "Private health, dental, and vision insurance premiums (not through employer)",
+          "pdf_ref": "FL-150,13b"
+        },
+        {
+          "key": "other",
+          "label": "Other:",
+          "pdf_ref": "FL-150,13b"
+        }
+      ]
+    },
+    {
+      "key": "childcare",
+      "name": "Child Care",
+      "fields": [
+        {
+          "key": "child_care_day_care_pre_school_sitters_summer_camp_job_or_school_related",
+          "label": "Child care - day care, pre-school, sitters, summer camp (job or school related)",
+          "pdf_ref": "FL-150,13c"
+        }
+      ]
+    },
+    {
+      "key": "groceries",
+      "name": "Groceries and Household Supplies",
+      "fields": [
+        {
+          "key": "groceries",
+          "label": "Groceries",
+          "pdf_ref": "FL-150,13d"
+        },
+        {
+          "key": "household_supplies",
+          "label": "Household supplies",
+          "pdf_ref": "FL-150,13d"
+        }
+      ]
+    },
+    {
+      "key": "eatingout",
+      "name": "Eating Out",
+      "fields": [
+        {
+          "key": "eating_out",
+          "label": "Eating out",
+          "pdf_ref": "FL-150,13e"
+        }
+      ]
+    },
+    {
+      "key": "utilities",
+      "name": "Utilities",
+      "fields": [
+        {
+          "key": "gas",
+          "label": "Gas",
+          "pdf_ref": "FL150,13f"
+        },
+        {
+          "key": "electric",
+          "label": "Electric",
+          "pdf_ref": "FL150,13f"
+        },
+        {
+          "key": "water_sewer",
+          "label": "Water, sewer",
+          "pdf_ref": "FL150,13f"
+        },
+        {
+          "key": "trash",
+          "label": "Trash",
+          "pdf_ref": "FL150,13f"
+        },
+        {
+          "key": "cable_tv",
+          "label": "Cable TV",
+          "pdf_ref": "FL150,13f"
+        }
+      ]
+    },
+    {
+      "key": "telephone",
+      "name": "Telephone, Cell Phone, and Internet",
+      "fields": [
+        {
+          "key": "telephone",
+          "label": "Telephone",
+          "pdf_ref": "FL-150,13g"
+        },
+        {
+          "key": "cell_phone",
+          "label": "Cell phone",
+          "pdf_ref": "FL-150,13g"
+        },
+        {
+          "key": "internet",
+          "label": "Internet",
+          "pdf_ref": "FL-150,13g"
+        }
+      ]
+    },
+    {
+      "key": "laundry",
+      "name": "Laundry and Dry Cleaning",
+      "fields": [
+        {
+          "key": "laundry_and_dry_cleaning",
+          "label": "Laundry and dry cleaning",
+          "pdf_ref": "FL-150,13h"
+        }
+      ]
+    },
+    {
+      "key": "clothes",
+      "name": "Clothes",
+      "fields": [
+        {
+          "key": "clothes",
+          "label": "Clothes",
+          "pdf_ref": "FL-150,13i"
+        }
+      ]
+    },
+    {
+      "key": "education",
+      "name": "Education",
+      "fields": [
+        {
+          "key": "education_yours",
+          "label": "Education - yours",
+          "pdf_ref": "FL-150,13j"
+        },
+        {
+          "key": "education_children's",
+          "label": "Education - children's",
+          "pdf_ref": "FL-150,13j"
+        },
+        {
+          "key": "school_uniforms",
+          "label": "School uniforms",
+          "pdf_ref": "FL-150,13j"
+        },
+        {
+          "key": "child_education_supplies_fees",
+          "label": "Child education supplies, fees",
+          "pdf_ref": "FL-150,13j"
+        },
+        {
+          "key": "child_education_tuition_room_and_board",
+          "label": "Child education - tuition, room, and board",
+          "pdf_ref": "FL-150,13j"
+        },
+        {
+          "key": "school_lunch_money_field_trips",
+          "label": "School lunch money, field trips",
+          "pdf_ref": "FL-150,13j"
+        },
+        {
+          "key": "child_education_transportation",
+          "label": "Child education transportation",
+          "pdf_ref": "FL-150,13j"
+        },
+        {
+          "key": "child_lessons_activities_and_supplies",
+          "label": "Child lessons, activities, and supplies",
+          "pdf_ref": "FL-150,13j"
+        },
+        {
+          "key": "child_tutors",
+          "label": "Child tutors",
+          "pdf_ref": "FL-150,13j"
+        }
+      ]
+    },
+    {
+      "key": "entertainment",
+      "name": "Entertainment, Gifts, and Vacation",
+      "fields": [
+        {
+          "key": "entertainment",
+          "label": "Entertainment",
+          "pdf_ref": "FL-150,13k"
+        },
+        {
+          "key": "dues_subscriptions",
+          "label": "Dues, subscriptions",
+          "pdf_ref": "FL-150,13k"
+        },
+        {
+          "key": "sports_hobbies",
+          "label": "Sports, hobbies",
+          "pdf_ref": "FL-150,13k"
+        },
+        {
+          "key": "health_clubs_gym_fees",
+          "label": "Health clubs, gym fees",
+          "pdf_ref": "FL-150,13k"
+        },
+        {
+          "key": "movies_plays_sporting_events_etc",
+          "label": "Movies, plays, sporting events, etc.",
+          "pdf_ref": "FL-150,13k"
+        },
+        {
+          "key": "gifts",
+          "label": "Gifts",
+          "pdf_ref": "FL-150,13k"
+        },
+        {
+          "key": "travel_vacations",
+          "label": "Travel, vacations",
+          "pdf_ref": "FL-150,13k"
+        }
+      ]
+    },
+    {
+      "key": "auto",
+      "name": "Auto Expenses and Transportation",
+      "fields": [
+        {
+          "key": "car_insurance",
+          "label": "Car insurance",
+          "pdf_ref": "FL-150,13l"
+        },
+        {
+          "key": "car_gas_oil",
+          "label": "Car gas, oil",
+          "pdf_ref": "FL-150,13l"
+        },
+        {
+          "key": "car_repairs_maintenance_tires",
+          "label": "Car repairs, maintenance, tires",
+          "pdf_ref": "FL-150,13l"
+        },
+        {
+          "key": "car_registration_auto_club",
+          "label": "Car registration, auto club",
+          "pdf_ref": "FL-150,13l"
+        },
+        {
+          "key": "tolls_car_pool",
+          "label": "Tolls, car pool",
+          "pdf_ref": "FL-150,13l"
+        },
+        {
+          "key": "parking_commuting_expenses",
+          "label": "Parking, commuting expenses",
+          "pdf_ref": "FL-150,13l"
+        },
+        {
+          "key": "public_transportation",
+          "label": "Public transportation",
+          "pdf_ref": "FL-150,13l"
+        }
+      ]
+    },
+    {
+      "key": "insurance",
+      "name": "Insurance (Life, Disability, etc.)",
+      "fields": [
+        {
+          "key": "insurance_life_disability_accident_umbrella_etc;_do_not_include_auto_home_or_health",
+          "label": "Insurance (life, disability, accident, umbrella, etc.; do not include auto, home or health)",
+          "pdf_ref": "FL-150,13m"
+        }
+      ]
+    },
+    {
+      "key": "savings",
+      "name": "Savings and Investments",
+      "fields": [
+        {
+          "key": "savings_investments_iras_401k_non_mandatory_retirement",
+          "label": "Savings, investments, IRAs, 401(k), non-mandatory retirement",
+          "pdf_ref": "FL-150,13n"
+        }
+      ]
+    },
+    {
+      "key": "charitable",
+      "name": "Charitable Contributions",
+      "fields": [
+        {
+          "key": "charitable_religious_contributions",
+          "label": "Charitable, religious contributions",
+          "pdf_ref": "FL-150,13o"
+        }
+      ]
+    },
+    {
+      "key": "other",
+      "name": "Other Monthly Expenses",
+      "fields": [
+        {
+          "key": "house_cleaning_service",
+          "label": "House cleaning service",
+          "pdf_ref": "FL-150,13q"
+        },
+        {
+          "key": "personal_grooming",
+          "label": "Personal grooming",
+          "pdf_ref": "FL-150,13q"
+        },
+        {
+          "key": "pets_livestock",
+          "label": "Pets, livestock",
+          "pdf_ref": "FL-150,13q"
+        },
+        {
+          "key": "furniture_furnishings_appliances",
+          "label": "Furniture, furnishings, appliances",
+          "pdf_ref": "FL-150,13q"
+        },
+        {
+          "key": "computer_equipment_software",
+          "label": "Computer equipment, software",
+          "pdf_ref": "FL-150,13q"
+        },
+        {
+          "key": "children's_allowance",
+          "label": "Children's allowance",
+          "pdf_ref": "FL-150,13q"
+        },
+        {
+          "key": "babysitting_not_for_job_or_school",
+          "label": "Babysitting (not for job or school)",
+          "pdf_ref": "FL-150,13q"
+        }
+      ]
+    },
+    {
+      "key": "paid_by_others",
+      "name": "Expenses Paid by Others",
+      "fields": [
+        {
+          "key": "amount_of_expenses_paid_by_others",
+          "label": "Amount of expenses paid by others",
+          "pdf_ref": "FL-150,13s"
+        }
+      ]
+    }
+  ]
+}

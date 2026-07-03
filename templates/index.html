@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FL-150 Expense Questionnaire & PDF Fillable Generator</title>
+  <meta name="description" content="A premium web application to complete the FL-150 Section 13 & 14 expense questionnaire, calculate subtotals in real-time, and generate a filled fillable PDF ready for download.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="logo-container">
+        <div class="logo-icon">PK</div>
+        <h2 style="font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 700; color: #ffffff;">CaliDiv</h2>
+      </div>
+      <h1>FL-150 Expenses Assistant</h1>
+      <p>Fill out your expenses questionnaire below. The app will group, sum, and calculate your subtotals in real-time and generate a fully-editable, filled out <strong>Section 13 (Page 3) of Form FL-150</strong> PDF.</p>
+    </header>
+
+    <form id="questionnaire-form" action="/generate-pdf" method="POST">
+      
+      <!-- Target Mode Switcher (Estimated / Actual / Proposed) -->
+      <div class="mode-container">
+        <div class="mode-card active" id="mode-estimated">
+          <input type="radio" name="target_mode" value="estimated" checked style="display: none;">
+          <div class="mode-radio"></div>
+          <div>
+            <span class="mode-label">Estimated Expenses</span>
+            <span class="mode-desc">Use estimated average monthly expenses</span>
+          </div>
+        </div>
+        
+        <div class="mode-card" id="mode-actual">
+          <input type="radio" name="target_mode" value="actual" style="display: none;">
+          <div class="mode-radio"></div>
+          <div>
+            <span class="mode-label">Actual Expenses</span>
+            <span class="mode-desc">Use actual current monthly expenses</span>
+          </div>
+        </div>
+        
+        <div class="mode-card" id="mode-proposed">
+          <input type="radio" name="target_mode" value="proposed" style="display: none;">
+          <div class="mode-radio"></div>
+          <div>
+            <span class="mode-label">Proposed Needs</span>
+            <span class="mode-desc">Use proposed future monthly needs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Layout -->
+      <div class="main-layout">
+        
+        <!-- Left Side: Form Panels -->
+        <div class="form-panels">
+          <!-- Section A: Home Expenses (Dynamic, multiple houses) -->
+          <div class="form-section-card" id="sec-home-expenses">
+            <div class="section-header">
+              <div class="section-title">
+                <div class="section-number">13a</div>
+                <h3>a. Home Expenses</h3>
+              </div>
+            </div>
+            
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+              Enter your housing costs. If you own multiple properties (limit of 10), add them here. 1st and 2nd mortgage values will be summed up. Maintenance subtotals will be automatically grouped.
+            </p>
+            
+            <div id="homes-container">
+              <!-- Dynamically populated via JS -->
+            </div>
+            
+            <button type="button" class="add-btn" id="add-home-btn">➕ Add Another House</button>
+          </div>
+
+          <!-- Loop through standard categories from schema -->
+          {% for section in schema.sections %}
+            {% if section.key != 'other' and section.key != 'paid_by_others' %}
+              <div class="form-section-card" id="sec-{{ section.key }}">
+                <div class="section-header">
+                  <div class="section-title">
+                    <div class="section-number">
+                      {% if section.key == 'healthcare' %}13b
+                      {% elif section.key == 'childcare' %}13c
+                      {% elif section.key == 'groceries' %}13d
+                      {% elif section.key == 'eatingout' %}13e
+                      {% elif section.key == 'utilities' %}13f
+                      {% elif section.key == 'telephone' %}13g
+                      {% elif section.key == 'laundry' %}13h
+                      {% elif section.key == 'clothes' %}13i
+                      {% elif section.key == 'education' %}13j
+                      {% elif section.key == 'entertainment' %}13k
+                      {% elif section.key == 'auto' %}13l
+                      {% elif section.key == 'insurance' %}13m
+                      {% elif section.key == 'savings' %}13n
+                      {% elif section.key == 'charitable' %}13o
+                      {% endif %}
+                    </div>
+                    <h3>{{ section.name }}</h3>
+                  </div>
+                </div>
+                
+                <div class="form-grid form-grid-2">
+                  {% for field in section.fields %}
+                    <!-- We output Estimated, Actual, and Proposed inputs, but hide/show them dynamically based on active mode -->
+                    {% for mode in ['estimated', 'actual', 'proposed'] %}
+                      <div class="form-group mode-input-col" data-mode="{{ mode }}">
+                        <label for="category__{{ field.key }}__{{ mode }}">{{ field.label }}</label>
+                        <div class="input-wrapper">
+                          <span class="input-prefix">$</span>
+                          <input type="text" 
+                                 id="category__{{ field.key }}__{{ mode }}" 
+                                 name="category__{{ field.key }}__{{ mode }}" 
+                                 data-mode="{{ mode }}" 
+                                 data-section="{{ section.key }}" 
+                                 class="numeric-input" 
+                                 placeholder="0.00">
+                        </div>
+                      </div>
+                    {% endfor %}
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+
+          <!-- Section P: Installment Debts (Dynamic, examples, up to 50) -->
+          <div class="form-section-card" id="sec-debts">
+            <div class="section-header">
+              <div class="section-title">
+                <div class="section-number">13p</div>
+                <h3>p. Installment Debts & Payments (Section 14)</h3>
+              </div>
+            </div>
+            
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+              List any monthly installment payments or debts. Honda Finance, 401K, and Wells Fargo are provided below in light gray as examples. You can edit them, remove them, or add new ones (up to 50 rows).
+            </p>
+            
+            <div class="dynamic-row-list" id="debts-container">
+              <!-- Dynamically populated via JS -->
+            </div>
+            
+            <button type="button" class="add-btn" id="add-debt-btn">➕ Add Installment Debt</button>
+          </div>
+
+          <!-- Section Q: Other Monthly Expenses (Dynamic, up to 25) -->
+          <div class="form-section-card" id="sec-other">
+            <div class="section-header">
+              <div class="section-title">
+                <div class="section-number">13q</div>
+                <h3>q. Other Monthly Expenses</h3>
+              </div>
+            </div>
+            
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+              Enter standard other expenses below (house cleaning, personal grooming, etc.) and add custom lines for other monthly expenses not listed elsewhere (up to 25 custom lines).
+            </p>
+            
+            <!-- Standard Other Expenses (from Schema) -->
+            <div class="form-grid form-grid-2" style="margin-bottom: 25px;">
+              {% for field in schema.sections %}
+                {% if field.key == 'other' %}
+                  {% for f in field.fields %}
+                    {% for mode in ['estimated', 'actual', 'proposed'] %}
+                      <div class="form-group mode-input-col" data-mode="{{ mode }}">
+                        <label for="category__{{ f.key }}__{{ mode }}">{{ f.label }}</label>
+                        <div class="input-wrapper">
+                          <span class="input-prefix">$</span>
+                          <input type="text" 
+                                 id="category__{{ f.key }}__{{ mode }}" 
+                                 name="category__{{ f.key }}__{{ mode }}" 
+                                 data-mode="{{ mode }}" 
+                                 data-section="other" 
+                                 class="numeric-input" 
+                                 placeholder="0.00">
+                        </div>
+                      </div>
+                    {% endfor %}
+                  {% endfor %}
+                {% endif %}
+              {% endfor %}
+            </div>
+            
+            <!-- Custom Other Expenses list -->
+            <div class="category-group-label" style="margin-bottom: 15px;">Custom Other Expenses</div>
+            <div class="dynamic-row-list" id="other-expenses-container">
+              <!-- Dynamically populated via JS -->
+            </div>
+            
+            <button type="button" class="add-btn" id="add-other-btn">➕ Add Custom Expense Line</button>
+          </div>
+
+          <!-- Section S: Expenses Paid by Others -->
+          <div class="form-section-card" id="sec-paid-by-others">
+            <div class="section-header">
+              <div class="section-title">
+                <div class="section-number">13s</div>
+                <h3>s. Expenses Paid by Others</h3>
+              </div>
+            </div>
+            
+            <div class="form-grid form-grid-2">
+              {% for mode in ['estimated', 'actual', 'proposed'] %}
+                <div class="form-group mode-input-col" data-mode="{{ mode }}">
+                  <label for="category__amount_of_expenses_paid_by_others__{{ mode }}">Amount of expenses paid by others</label>
+                  <div class="input-wrapper">
+                    <span class="input-prefix">$</span>
+                    <input type="text" 
+                           id="category__amount_of_expenses_paid_by_others__{{ mode }}" 
+                           name="category__amount_of_expenses_paid_by_others__{{ mode }}" 
+                           data-mode="{{ mode }}" 
+                           data-section="paid_by_others" 
+                           class="numeric-input" 
+                           placeholder="0.00">
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Sticky Summary Panel -->
+        <div class="summary-wrapper">
+          <div class="summary-panel">
+            <div class="summary-title">
+              <span>Expenses Summary</span>
+              <span class="summary-badge" id="selected-mode-badge">estimated</span>
+            </div>
+            
+            <div class="summary-list">
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Rent / Mortgage</span>
+                  <span class="summary-field-ref">FL-150, 13a(1)</span>
+                </div>
+                <span class="summary-val">$<span id="sum-home-rent-mort">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Property Taxes</span>
+                  <span class="summary-field-ref">FL-150, 13a(2)</span>
+                </div>
+                <span class="summary-val">$<span id="sum-home-taxes">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Home Insurance</span>
+                  <span class="summary-field-ref">FL-150, 13a(3)</span>
+                </div>
+                <span class="summary-val">$<span id="sum-home-insurance">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Home Maintenance</span>
+                  <span class="summary-field-ref">FL-150, 13a(4)</span>
+                </div>
+                <span class="summary-val">$<span id="sum-home-maintenance">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Health Care</span>
+                  <span class="summary-field-ref">FL-150, 13b</span>
+                </div>
+                <span class="summary-val">$<span id="sum-healthcare">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Child Care</span>
+                  <span class="summary-field-ref">FL-150, 13c</span>
+                </div>
+                <span class="summary-val">$<span id="sum-childcare">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Groceries / Supplies</span>
+                  <span class="summary-field-ref">FL-150, 13d</span>
+                </div>
+                <span class="summary-val">$<span id="sum-groceries">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Eating Out</span>
+                  <span class="summary-field-ref">FL-150, 13e</span>
+                </div>
+                <span class="summary-val">$<span id="sum-eatingout">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Utilities</span>
+                  <span class="summary-field-ref">FL-150, 13f</span>
+                </div>
+                <span class="summary-val">$<span id="sum-utilities">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Telephone / Internet</span>
+                  <span class="summary-field-ref">FL-150, 13g</span>
+                </div>
+                <span class="summary-val">$<span id="sum-telephone">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Laundry / Dry Clean</span>
+                  <span class="summary-field-ref">FL-150, 13h</span>
+                </div>
+                <span class="summary-val">$<span id="sum-laundry">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Clothes</span>
+                  <span class="summary-field-ref">FL-150, 13i</span>
+                </div>
+                <span class="summary-val">$<span id="sum-clothes">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Education</span>
+                  <span class="summary-field-ref">FL-150, 13j</span>
+                </div>
+                <span class="summary-val">$<span id="sum-education">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Entertainment / Gifts</span>
+                  <span class="summary-field-ref">FL-150, 13k</span>
+                </div>
+                <span class="summary-val">$<span id="sum-entertainment">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Auto & Transportation</span>
+                  <span class="summary-field-ref">FL-150, 13l</span>
+                </div>
+                <span class="summary-val">$<span id="sum-auto">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Insurance (Life/Disab)</span>
+                  <span class="summary-field-ref">FL-150, 13m</span>
+                </div>
+                <span class="summary-val">$<span id="sum-insurance">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Savings / Investment</span>
+                  <span class="summary-field-ref">FL-150, 13n</span>
+                </div>
+                <span class="summary-val">$<span id="sum-savings">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Charitable Contribs</span>
+                  <span class="summary-field-ref">FL-150, 13o</span>
+                </div>
+                <span class="summary-val">$<span id="sum-charitable">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Installment Debts</span>
+                  <span class="summary-field-ref">FL-150, 13p</span>
+                </div>
+                <span class="summary-val">$<span id="sum-debts">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Other Expenses</span>
+                  <span class="summary-field-ref">FL-150, 13q</span>
+                </div>
+                <span class="summary-val">$<span id="sum-other">0.00</span></span>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">Paid by Others</span>
+                  <span class="summary-field-ref">FL-150, 13s</span>
+                </div>
+                <span class="summary-val">$<span id="sum-paid-by-others">0.00</span></span>
+              </div>
+              
+              <div class="summary-item total">
+                <div class="summary-label-wrapper">
+                  <span class="summary-label-text">GRAND TOTAL</span>
+                  <span class="summary-field-ref" style="color: rgba(255, 255, 255, 0.6);">FL-150, 13r</span>
+                </div>
+                <span class="summary-val">$<span id="sum-grand-total">0.00</span></span>
+              </div>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="generate-pdf-btn">
+              <span>💾 Generate PDF & Download</span>
+            </button>
+            
+            <div style="font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.4;">
+              Generates <a href="file:///Users/alisa/workspace/calidiv/calidiv-web/assets/fl150.pdf" style="color: var(--accent); text-decoration: none;">fl150.pdf</a> filled with Page 3 Section 13 details.
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </form>
+  </div>
+
+  <!-- Warning Toast -->
+  <div class="warning-toast" id="warning-toast">
+    <span>⚠️</span>
+    <span id="toast-msg">Invalid format. Only numeric input is allowed.</span>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
